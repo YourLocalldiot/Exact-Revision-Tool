@@ -46,3 +46,7 @@ textarea,
 #overlay span.correct {
   color: black;
 }
+textarea {
+  resize: none;
+  overflow-y: auto;
+}

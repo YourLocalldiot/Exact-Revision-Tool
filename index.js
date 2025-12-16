@@ -192,3 +192,38 @@ wipCloseBtn.addEventListener("click", () => {
   wipNotice.style.display = "none";
   localStorage.setItem("hideWipNotice", "true");
 });
+function autoResizeTextareas() {
+  const textareas = [subjectInput, recallInput];
+
+  // Reset heights so scrollHeight is accurate
+  textareas.forEach(t => (t.style.height = "auto"));
+
+  // Calculate used height (everything except textareas)
+  const container = document.querySelector(".container");
+  const containerRect = container.getBoundingClientRect();
+  const viewportHeight = window.innerHeight;
+
+  // Space left for textareas
+  const availableHeight = viewportHeight - containerRect.top - 40;
+
+  // Split space evenly between the two boxes
+  const maxTextareaHeight = Math.max(150, availableHeight / 2);
+
+  textareas.forEach(t => {
+    const desiredHeight = t.scrollHeight;
+    t.style.height = Math.min(desiredHeight, maxTextareaHeight) + "px";
+  });
+
+  // Keep overlay in sync
+  overlay.style.height = recallInput.style.height;
+}
+
+// Resize on input
+subjectInput.addEventListener("input", autoResizeTextareas);
+recallInput.addEventListener("input", autoResizeTextareas);
+
+// Resize on window change
+window.addEventListener("resize", autoResizeTextareas);
+
+// Initial sizing
+autoResizeTextareas();
